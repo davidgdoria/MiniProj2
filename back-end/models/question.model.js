@@ -28,6 +28,11 @@ const questionSchema = new Schema({
     link: {
         types: String,
         url: String
+    },
+    validated_by: {
+        type: String,
+        ref: CONFIG.mongodb.collections.expert,
+        default: null
     }
 });
 

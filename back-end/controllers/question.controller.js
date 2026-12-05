@@ -6,7 +6,7 @@ const QuestionMessages = require("../messages/question.messages");
 const Quiz = require("../models/quiz.model");
 
 exports.get = (req, res) => {
-    Question.find(req.query, (error, questions) => {
+    Question.find(req.query).populate("validated_by", "name").exec((error, questions) => {
         if (error) throw error;
         let message = QuestionMessages.success.s2;
 
@@ -30,7 +30,8 @@ exports.create = (req, res) => {
         description: req.body.description,
         title: req.body.title,
         answers: req.body.answers,
-        level: req.body.level
+        level: req.body.level,
+        validated_by: req.body.validated_by || null
     }).save((error, question) => {
         if (error) throw error;
         let message = QuestionMessages.success.s0;

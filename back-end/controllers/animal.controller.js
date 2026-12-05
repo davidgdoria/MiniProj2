@@ -68,6 +68,10 @@ exports.delete = (req, res) => {
     }, (error, result) => {
         if (error) throw error;
         if (result.deletedCount <= 0) return res.status(AnimalMessages.error.e0.http).send(AnimalMessages.error.e0);
+        // A removed animal is also taken out of the sponsors and experts that referenced it.
+        const pull = { $pull: { animals: req.params.id } };
+        require("../models/sponsor.model").updateMany({}, pull, () => {});
+        require("../models/expert.model").updateMany({}, pull, () => {});
         return res.status(AnimalMessages.success.s3.http).send(AnimalMessages.success.s3);
 
     });
