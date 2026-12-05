@@ -21,6 +21,7 @@ O código original veio da cópia partilhada pelo colega José Ramos Silva ([jos
 | Layout uniforme nas listas, formulários e catálogo | Listas e formulários iguais em todo o back-office, catálogo responsivo e filtro por grupo corrigido |
 | Todas as páginas responsivas | Sem conteúdo fora do ecrã a 375, 768, 1024 e 1280 px. Corrige o adicionar e editar animal e o quiz aberto diretamente |
 | Página de erro 404 no estilo do site | Substitui o texto de exemplo do Vue CLI |
+| Opção de sair para o administrador | Opção SAIR na barra de navegação: no livro, o logout só existe no perfil, que o administrador não tem |
 
 ## Estrutura
 

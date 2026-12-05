@@ -41,6 +41,8 @@
             </div>
             <div v-else>
               <b-nav-item :to="{ name: 'admin' }">ADMIN</b-nav-item>
+              <!-- In the book, logout only exists on the profile page, which administrators do not have -->
+              <b-nav-item @click="logout">SAIR</b-nav-item>
             </div>
           </div>
           <div v-else>
@@ -54,6 +56,8 @@
 
 <script>
 import { mapGetters } from "vuex";
+import { AUTH_LOGOUT_SUCCESS } from "@/store/auth/auth.constants";
+
 export default {
   computed: {
     ...mapGetters(["getUserLevelByPoints"]),
@@ -63,6 +67,20 @@ export default {
       "getUserType",
       "getProfile"
     ])
+  },
+  methods: {
+    logout() {
+      this.$confirm("Se sim, clique em OK", "Queres mesmo sair do Animalec?", "warning", {
+        confirmButtonText: "OK",
+        cancelButtonText: "Cancelar"
+      }).then(
+        () => {
+          this.$store.commit(`auth/${AUTH_LOGOUT_SUCCESS}`);
+          this.$router.push({ name: "home" }).catch(() => {});
+        },
+        () => this.$alert("Estás de volta!", "Informação", "info")
+      );
+    }
   }
 };
 </script>
