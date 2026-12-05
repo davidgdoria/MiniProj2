@@ -1,5 +1,5 @@
 <template>
-  <b-card bg-variant="secondary" text-variant="white" :header="title.toUpperCase()" class="text-center">
+  <b-card bg-variant="secondary" text-variant="white" :header="title.toUpperCase()" class="text-center h-100">
     <router-link :to="{name: routeName}">
       <i :class="'fas fa-' + iconName + ' fa-5x'"></i>
     </router-link>

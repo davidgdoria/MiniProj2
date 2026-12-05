@@ -3,8 +3,7 @@
     <b-container>
       <HeaderPage title="Gestão de Quizzes" />
       <!--MENU DE TOPO-->
-      <b-row class="mb-4">
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
+      <b-row class="mb-3">
         <b-col>
           <router-link
             :to="{name:'addQuiz'}"
@@ -17,13 +16,11 @@
             <i class="fas fa-bars"></i> MENU PRINCIPAL
           </router-link>
         </b-col>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
       <!--TABLE-->
       <b-row>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
-          <table class="table table-striped">
+          <table class="table table-striped admin-table">
             <thead class="thead-dark">
               <tr>
                 <th scope="col">
@@ -38,28 +35,28 @@
             </thead>
             <tbody>
               <tr v-for="quiz of quizzes" :key="quiz._id">
-                <td class="pt-4">{{quiz.name}}</td>
-                <td class="pt-4">{{quiz.level}}</td>
-                <td class="pt-4">{{quiz.points}}</td>
-                <td>
+                <td>{{quiz.name}}</td>
+                <td>{{quiz.level}}</td>
+                <td>{{quiz.points}}</td>
+                <td class="actions">
                   <router-link
                     :to="{name:'editQuiz', params:{quizId: quiz._id}}"
                     tag="button"
-                    class="btn btn-outline-success mr-2 mt-2"
+                    class="btn btn-sm btn-outline-success"
                   >
                     <i class="fas fa-edit"></i> EDITAR
                   </router-link>
                   <button
                     @click="viewQuiz(quiz._id)"
                     type="button"
-                    class="btn btn-outline-success mr-2 mt-2"
+                    class="btn btn-sm btn-outline-success"
                   >
                     <i class="fas fa-search"></i> VER
                   </button>
                   <button
                     @click="removeQuiz(quiz._id)"
                     type="button"
-                    class="btn btn-outline-danger mr-2 mt-2"
+                    class="btn btn-sm btn-outline-danger"
                   >
                     <i class="fas fa-trash-alt"></i> REMOVER
                   </button>
@@ -68,7 +65,6 @@
             </tbody>
           </table>
         </b-col>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

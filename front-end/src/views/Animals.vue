@@ -4,29 +4,23 @@
       <HeaderPage title="Animais" />
 
       <!-- Portfolio Grid Items -->
-      <b-row>
-        <!--FILTRO-->
-
-        <div class="form-group mb-5">
-          <input
-            class="form-control form-control-lg"
-            type="text"
-            placeholder="procura pelo nome..."
-            v-model="filterName"
-          />
-        </div>
-        <div class="form-group mx-sm-3 mb-5">
-          <select class="form-control form-control-lg" v-model="filterGroup">
+      <!--FILTRO-->
+      <b-row class="mb-4 justify-content-center">
+        <b-col md="6" lg="4" class="mb-2">
+          <input class="form-control" type="text" placeholder="procura pelo nome..." aria-label="Procurar pelo nome" v-model="filterName" />
+        </b-col>
+        <b-col sm="6" md="3" lg="3" class="mb-2">
+          <select class="form-control" aria-label="Grupo" v-model="filterGroup">
             <option value="todos">todos os grupos</option>
-            <option value="anfíbio">anfíbios</option>
+            <option value="anfibio">anfíbios</option>
             <option value="ave">aves</option>
-            <option value="mamífero">mamíferos</option>
+            <option value="mamifero">mamíferos</option>
             <option value="peixe">peixes</option>
-            <option value="réptil">répteis</option>
+            <option value="reptil">répteis</option>
           </select>
-        </div>
-        <div class="form-group mx-sm-3 mb-5">
-          <select class="form-control form-control-lg" v-model="filterLevel">
+        </b-col>
+        <b-col sm="6" md="3" lg="3" class="mb-2">
+          <select class="form-control" aria-label="Nível" v-model="filterLevel">
             <option value="todos">todos os níveis</option>
             <option value="1">nível 1</option>
             <option value="2">nível 2</option>
@@ -34,12 +28,12 @@
             <option value="4">nível 4</option>
             <option value="5">nível 5</option>
           </select>
-        </div>
-        <div class="form-group mb-5">
-          <button class="btn btn-success btn-lg" @click="sortAnimals">
+        </b-col>
+        <b-col md="12" lg="2" class="mb-2 text-center text-lg-left">
+          <button class="btn btn-success btn-block" @click="sortAnimals">
             <i :class="classSorter"></i> ordenar
           </button>
-        </div>
+        </b-col>
       </b-row>
       <div class="row">
         <Animal v-for="a in filteredAnimals" :key="a.id" :animal="a"></Animal>

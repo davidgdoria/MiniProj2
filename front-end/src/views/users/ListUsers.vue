@@ -4,8 +4,7 @@
      <HeaderPage title="Gestão de Utilizadores"/>
       
       <!--MENU TOPO-->
-      <b-row class="mb-4">
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
+      <b-row class="mb-3">
         <b-col>
           <router-link
             :to="{name:'addUser'}"
@@ -18,14 +17,12 @@
             class="btn btn-outline-info mr-2 mt-2"
           ><i class="fas fa-bars"></i> MENU PRINCIPAL</router-link>
         </b-col>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
 
       <!-- TABELA -->
       <b-row>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
-          <table class="table table-striped">
+          <table class="table table-striped admin-table">
             <thead class="thead-dark">
               <tr>
                 <th scope="col">
@@ -40,31 +37,30 @@
             </thead>
             <tbody>
               <tr v-for="user of users" :key="user._id">                
-                <td class="pt-4">{{user.name}}</td>
-                <td class="pt-4">{{user.type==="admin"?"Administrador":"Utilizador normal"}}</td>
-                <td class="pt-4">{{formatDate(user.registration_date)}}</td>
-                <td>
+                <td>{{user.name}}</td>
+                <td>{{user.type==="admin"?"Administrador":"Utilizador normal"}}</td>
+                <td>{{formatDate(user.registration_date)}}</td>
+                <td class="actions">
                   <router-link
                     :to="{name:'editUser', params:{userId: user._id}}"
                     tag="button"
-                    class="btn btn-outline-success mr-2"
+                    class="btn btn-sm btn-outline-success"
                   ><i class="fas fa-edit"></i> EDITAR</router-link>
                   <button
                     @click="viewUser(user._id)"
                     type="button"
-                    class="btn btn-outline-success mr-2"
+                    class="btn btn-sm btn-outline-success"
                   ><i class="fas fa-search"></i> VER</button>
                   <button
                     @click="removeUser(user._id)"
                     type="button"
-                    class="btn btn-outline-danger mr-2 "
+                    class="btn btn-sm btn-outline-danger"
                   ><i class="fas fa-trash-alt"></i> REMOVER</button>
                 </td>
               </tr>
             </tbody>
           </table>
         </b-col>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

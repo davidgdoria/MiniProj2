@@ -1,5 +1,5 @@
 <template>
-  <b-col cols="3">
+  <b-col cols="6" md="4" lg="3">
     <b-card bg-variant="secondary" text-variant="white" class="text-center mb-3">
         <h1 style="color: white">{{index}}</h1>
         <h6>{{title}}</h6>

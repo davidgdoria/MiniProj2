@@ -3,8 +3,7 @@
     <b-container>
       <HeaderPage title="Gestão de Animais" />
       <!--MENU TOPO-->
-      <b-row class="mb-4">
-        <b-col lg="2" class="d-none d-lg-block"></b-col>
+      <b-row class="mb-3">
         <b-col>
           <router-link
             :to="{name:'addAnimal'}"
@@ -17,14 +16,12 @@
             <i class="fas fa-bars"></i> MENU PRINCIPAL
           </router-link>
         </b-col>
-        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
 
       <!--TABLE-->
       <b-row>
-        <b-col lg="2" class="d-none d-lg-block"></b-col>
         <b-col>
-          <table class="table table-striped">
+          <table class="table table-striped admin-table">
             <thead class="thead-dark">
               <tr>
                 <th scope="col">
@@ -39,28 +36,28 @@
             </thead>
             <tbody>
               <tr v-for="animal of animals" :key="animal._id">
-                <td class="pt-4">{{animal.name}}</td>
-                <td class="pt-4">{{animal.group}}</td>
-                <td class="pt-4">{{animal.level}}</td>
-                <td>
+                <td>{{animal.name}}</td>
+                <td>{{animal.group}}</td>
+                <td>{{animal.level}}</td>
+                <td class="actions">
                   <router-link
                     :to="{name:'editAnimal', params:{animalId: animal._id}}"
                     tag="button"
-                    class="btn btn-outline-success mr-2 mt-2"
+                    class="btn btn-sm btn-outline-success"
                   >
                     <i class="fas fa-edit"></i> EDITAR
                   </router-link>
                   <button
                     @click="viewAnimal(animal._id)"
                     type="button"
-                    class="btn btn-outline-success mr-2 mt-2"
+                    class="btn btn-sm btn-outline-success"
                   >
                     <i class="fas fa-search"></i> VER
                   </button>
                   <button
                     @click="removeAnimal(animal._id)"
                     type="button"
-                    class="btn btn-outline-danger mr-2 mt-2"
+                    class="btn btn-sm btn-outline-danger"
                   >
                     <i class="fas fa-trash-alt"></i> REMOVER
                   </button>
@@ -69,7 +66,6 @@
             </tbody>
           </table>
         </b-col>
-        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

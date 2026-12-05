@@ -32,6 +32,11 @@ body { font-family: "Lato", -apple-system, "Segoe UI", sans-serif; }
 .masthead { padding-top: 5rem; padding-bottom: 5rem; }
 .rule p { font-size: 1.05rem; }
 .page-section { padding: 4rem 0; }
+/* Catalogue cards: same image height so the cards line up */
+article.card .card-img-top { height: 200px; object-fit: cover; }
+/* One field size for every form (the book mixes small and large inputs) */
+.page-section form .form-control, .page-section form select.form-control { font-size: 1rem; padding: 0.55rem 0.9rem; height: auto; }
+.page-section form .btn { margin-bottom: 0.4rem; }
 /* Small screens: tables scroll inside their own box, headings and logo shrink */
 @media (max-width: 767.98px) {
   .page-section .table { display: block; overflow-x: auto; white-space: nowrap; }
@@ -39,6 +44,8 @@ body { font-family: "Lato", -apple-system, "Segoe UI", sans-serif; }
   .main-nav .navbar-brand { margin-left: 0 !important; }
   .main-nav .navbar-brand img { width: 180px !important; height: 36px !important; }
   .page-section { padding: 2.5rem 0; }
+  .card .fa-5x { font-size: 3em; }
+  .card .card-header { font-size: 0.8rem; padding: 0.6rem 0.4rem; }
 }
 
 /* Styles for the elements added in task 3.2 (the book's theme lives in public/css/animalec.css). */

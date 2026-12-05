@@ -1,5 +1,5 @@
 <template>
-  <b-col cols="4">
+  <b-col cols="12" sm="6" lg="4">
     <b-card
       :title="animal.name"
       :img-src="animal.links[0].url"
@@ -7,7 +7,7 @@
       img-top
       tag="article"
       style="max-width: 20rem;"
-      class="mb-5"
+      class="mb-5 mx-auto h-100"
     >
       <b-card-text>
         <kbd>{{ animal.group }}</kbd>&nbsp;

@@ -18,6 +18,7 @@ O código original veio da cópia partilhada pelo colega José Ramos Silva ([jos
 | README | Este documento |
 | Melhor apresentação das páginas novas | Ajustes visuais nas tabelas, nos cartões e nos níveis |
 | Layout mais coeso em todas as páginas | Layout a toda a largura, barra fixa, rodapé comum, colunas responsivas e datas dos comentários corrigidas |
+| Layout uniforme nas listas, formulários e catálogo | Listas e formulários iguais em todo o back-office, catálogo responsivo e filtro por grupo corrigido |
 
 ## Estrutura
 

@@ -3,8 +3,7 @@
     <b-container>
       <HeaderPage title="Gestão de Questões"/>
       <!--MENU DE TOPO-->
-      <b-row class="mb-4">
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
+      <b-row class="mb-3">
         <b-col>
           <router-link
             :to="{name:'addQuestion'}"
@@ -17,14 +16,12 @@
             class="btn btn-outline-info mr-2 mt-2"
           ><i class="fas fa-bars"></i> MENU PRINCIPAL</router-link>
         </b-col>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
       
       <!--TABLE-->
       <b-row>
-        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
-          <table class="table table-striped">
+          <table class="table table-striped admin-table">
             <thead class="thead-dark">
               <tr>
                 <th scope="col">
@@ -39,31 +36,30 @@
             </thead>
             <tbody>
               <tr v-for="question of questions" :key="question._id">
-                <td  class="pt-4">{{question.question}}</td>
-                <td class="pt-4">{{question.level}}</td>
-                <td class="pt-4">{{question.validated_by ? question.validated_by.name : "—"}}</td>
-                <td>
+                <td>{{question.question}}</td>
+                <td>{{question.level}}</td>
+                <td>{{question.validated_by ? question.validated_by.name : "—"}}</td>
+                <td class="actions">
                   <router-link
                     :to="{name:'editQuestion', params:{questionId: question._id}}"
                     tag="button"
-                    class="btn btn-outline-success mr-2"
+                    class="btn btn-sm btn-outline-success"
                   ><i class="fas fa-edit"></i> EDITAR</router-link>
                   <button
                     @click="viewQuestion(question._id)"
                     type="button"
-                    class="btn btn-outline-warning mr-2"
+                    class="btn btn-sm btn-outline-success"
                   ><i class="fas fa-search"></i> VER</button>
                   <button
                     @click="removeQuestion(question._id)"
                     type="button"
-                    class="btn btn-outline-danger mr-2"
+                    class="btn btn-sm btn-outline-danger"
                   ><i class="fas fa-trash-alt"></i> REMOVER</button>
                 </td>
               </tr>
             </tbody>
           </table>
         </b-col>
-          <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

@@ -3,7 +3,7 @@
     <b-container fluid>
       <HeaderPage title="Lista de Quizzes" />
 
-      <b-row>
+      <b-row class="justify-content-center">
         <QuizBox
           v-for="(quiz, index) in quizzes"
           :key="quiz._id"
