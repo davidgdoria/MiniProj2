@@ -11,7 +11,7 @@
             ></b-card-img>
             <br />
             <HeaderPage :title="user.name.toUpperCase()" />
-            <h4 class="text-center">
+            <h4 class="text-center profile-stats">
               <small>
                 {{user.gamification.points}}
                 <i class="fas fa-piggy-bank fa-lg mr-3"></i>

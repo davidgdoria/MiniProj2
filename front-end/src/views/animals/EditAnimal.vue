@@ -1,5 +1,5 @@
 <template>
-  <section class="page-section">
+  <section class="page-section" v-if="animal">
     <b-container>
       <HeaderPage title="Editar Animal" />
 
@@ -103,7 +103,7 @@
 </template>
 
 <script>
-import { EDIT_ANIMAL } from "@/store/animals/animal.constants";
+import { EDIT_ANIMAL, FETCH_ANIMALS } from "@/store/animals/animal.constants";
 import HeaderPage from "@/components/HeaderPage.vue";
 import router from "@/router";
 import { mapGetters } from "vuex";
@@ -115,7 +115,7 @@ export default {
   },
   data: () => {
     return {
-      animal: {}
+      animal: null
     };
   },
   computed: {
@@ -127,7 +127,9 @@ export default {
       this.$alert("Comentários removidos, clique em atualizar!", "Comentários!", "success");
     },
     update() {
-      this.$store.dispatch(`animal/${EDIT_ANIMAL}`, this.$data.animal).then(
+      // Only the links that were filled in are sent (the API validates every link as a URL).
+      const animal = { ...this.animal, links: this.animal.links.filter(link => link.url) };
+      this.$store.dispatch(`animal/${EDIT_ANIMAL}`, animal).then(
         () => {
           this.$alert(this.getMessage, "Animal atualizado!", "success");
           router.push({ name: "listAnimals" });
@@ -138,8 +140,13 @@ export default {
       );
     }
   },
-  created() {
-    this.animal = this.getAnimalsById(this.$route.params.animalId);
+  async created() {
+    const id = this.$route.params.animalId;
+    if (!this.getAnimalsById(id)) await this.$store.dispatch(`animal/${FETCH_ANIMALS}`).catch(() => {});
+    const animal = this.getAnimalsById(id);
+    // The form reads links[0..2] as photo, video and sound; most animals only have a photo, which left the page blank.
+    const link = type => animal.links.find(l => l.types === type) || { types: type, url: "" };
+    this.animal = { ...animal, links: [link("photo"), link("video"), link("sound")] };
   }
 };
 </script>

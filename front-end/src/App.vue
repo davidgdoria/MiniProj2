@@ -37,9 +37,20 @@ article.card .card-img-top { height: 200px; object-fit: cover; }
 /* One field size for every form (the book mixes small and large inputs) */
 .page-section form .form-control, .page-section form select.form-control { font-size: 1rem; padding: 0.55rem 0.9rem; height: auto; }
 .page-section form .btn { margin-bottom: 0.4rem; }
+/* Profile statistics stay on one line each and wrap as a group */
+.profile-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.75rem; }
+.profile-stats small { white-space: nowrap; }
+/* Below desktop width, admin tables scroll inside their own box instead of widening the page */
+@media (max-width: 991.98px) {
+  .page-section .admin-table { display: block; overflow-x: auto; white-space: nowrap; }
+}
 /* Small screens: tables scroll inside their own box, headings and logo shrink */
 @media (max-width: 767.98px) {
-  .page-section .table { display: block; overflow-x: auto; white-space: nowrap; }
+  .page-section .table:not(.admin-table) { font-size: 0.85rem; }
+  .page-section .table:not(.admin-table) th, .page-section .table:not(.admin-table) td { padding: 0.5rem 0.4rem; }
+  /* Quiz: the vertical question tabs go on top of the question */
+  .tabs.row > .col-auto { flex: 0 0 100%; max-width: 100%; }
+  .tabs.row > .col-auto .nav { flex-direction: row !important; flex-wrap: wrap; }
   .page-section-heading { font-size: 1.4rem !important; }
   .main-nav .navbar-brand { margin-left: 0 !important; }
   .main-nav .navbar-brand img { width: 180px !important; height: 36px !important; }

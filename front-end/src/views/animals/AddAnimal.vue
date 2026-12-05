@@ -130,7 +130,9 @@ export default {
   },
   methods: {
     add() {
-      this.$store.dispatch(`animal/${ADD_ANIMAL}`, this.$data).then(
+      // Only the links that were filled in are sent: video and sound are optional in the form.
+      const animal = { ...this.$data, links: this.links.filter(link => link.url) };
+      this.$store.dispatch(`animal/${ADD_ANIMAL}`, animal).then(
         () => {
           this.$alert(this.getMessage, "Animal adicionado!", "success");
           router.push({ name: "listAnimals" });

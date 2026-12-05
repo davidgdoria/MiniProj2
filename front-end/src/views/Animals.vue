@@ -6,10 +6,10 @@
       <!-- Portfolio Grid Items -->
       <!--FILTRO-->
       <b-row class="mb-4 justify-content-center">
-        <b-col md="6" lg="4" class="mb-2">
+        <b-col md="12" lg="4" class="mb-2">
           <input class="form-control" type="text" placeholder="procura pelo nome..." aria-label="Procurar pelo nome" v-model="filterName" />
         </b-col>
-        <b-col sm="6" md="3" lg="3" class="mb-2">
+        <b-col sm="6" lg="3" class="mb-2">
           <select class="form-control" aria-label="Grupo" v-model="filterGroup">
             <option value="todos">todos os grupos</option>
             <option value="anfibio">anfíbios</option>
@@ -19,7 +19,7 @@
             <option value="reptil">répteis</option>
           </select>
         </b-col>
-        <b-col sm="6" md="3" lg="3" class="mb-2">
+        <b-col sm="6" lg="3" class="mb-2">
           <select class="form-control" aria-label="Nível" v-model="filterLevel">
             <option value="todos">todos os níveis</option>
             <option value="1">nível 1</option>

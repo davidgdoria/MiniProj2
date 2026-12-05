@@ -19,6 +19,7 @@ O código original veio da cópia partilhada pelo colega José Ramos Silva ([jos
 | Melhor apresentação das páginas novas | Ajustes visuais nas tabelas, nos cartões e nos níveis |
 | Layout mais coeso em todas as páginas | Layout a toda a largura, barra fixa, rodapé comum, colunas responsivas e datas dos comentários corrigidas |
 | Layout uniforme nas listas, formulários e catálogo | Listas e formulários iguais em todo o back-office, catálogo responsivo e filtro por grupo corrigido |
+| Todas as páginas responsivas | Sem conteúdo fora do ecrã a 375, 768, 1024 e 1280 px. Corrige o adicionar e editar animal e o quiz aberto diretamente |
 
 ## Estrutura
 

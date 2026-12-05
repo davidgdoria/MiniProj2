@@ -1,5 +1,5 @@
 <template>
-  <section class="page-section">
+  <section class="page-section" v-if="quiz">
     <b-container>
       <HeaderPage :title="'Quiz nº' + quiz.level + ' - ' + quiz.name" />
       <b-row>
@@ -91,9 +91,6 @@
         <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
-    <pre>
-    {{this.$data}}
-  </pre>
   </section>
 </template>
 
@@ -101,6 +98,7 @@
 import HeaderPage from "@/components/HeaderPage.vue";
 import { mapGetters } from "vuex";
 import { EDIT_USER } from "@/store/users/user.constants";
+import { FETCH_QUIZZES } from "@/store/quizzes/quiz.constants";
 
 export default {
   name: "Animal",
@@ -160,8 +158,11 @@ export default {
       );
     }
   },
-  created() {
-    this.quiz = this.getQuizById(this.$route.params.quizId);
+  async created() {
+    // Opening the address directly: the quizzes are not in the store yet, so fetch them first.
+    const id = this.$route.params.quizId;
+    if (!this.getQuizById(id)) await this.$store.dispatch(`quiz/${FETCH_QUIZZES}`).catch(() => {});
+    this.quiz = this.getQuizById(id);
     let x = setInterval(function() {
       this.seconds -= 1;
       if (this.seconds < 0) {
