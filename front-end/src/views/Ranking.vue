@@ -4,18 +4,18 @@
       <HeaderPage title="Ranking" />
       <!-- Top Menu -->
       <b-row class="mb-4">
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
         <b-col>
           <b-button class="btn btn-info mr-2 p-2" @click="goBack()">
             <i class="fas fa-arrow-circle-left"></i> VOLTAR À PÁGINA ANTERIOR
           </b-button>          
         </b-col>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
 
       <!-- Table -->
       <b-row>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
         <b-col>
           <table class="table table-striped">
             <thead class="thead-dark">
@@ -38,7 +38,7 @@
             </tbody>
           </table>
         </b-col>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

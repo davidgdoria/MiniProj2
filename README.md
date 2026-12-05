@@ -17,6 +17,7 @@ O código original veio da cópia partilhada pelo colega José Ramos Silva ([jos
 | Patrocinadores e especialistas no front-end | Vistas, store, serviços e integração no site |
 | README | Este documento |
 | Melhor apresentação das páginas novas | Ajustes visuais nas tabelas, nos cartões e nos níveis |
+| Layout mais coeso em todas as páginas | Layout a toda a largura, barra fixa, rodapé comum, colunas responsivas e datas dos comentários corrigidas |
 
 ## Estrutura
 

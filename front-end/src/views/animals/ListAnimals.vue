@@ -4,7 +4,7 @@
       <HeaderPage title="Gestão de Animais" />
       <!--MENU TOPO-->
       <b-row class="mb-4">
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
         <b-col>
           <router-link
             :to="{name:'addAnimal'}"
@@ -17,12 +17,12 @@
             <i class="fas fa-bars"></i> MENU PRINCIPAL
           </router-link>
         </b-col>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
 
       <!--TABLE-->
       <b-row>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
         <b-col>
           <table class="table table-striped">
             <thead class="thead-dark">
@@ -69,7 +69,7 @@
             </tbody>
           </table>
         </b-col>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

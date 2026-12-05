@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-navbar toggleable="lg" type="dark" variant="dark">
+    <b-navbar toggleable="lg" type="dark" sticky class="main-nav">
       <b-navbar-brand href="#" class="ml-5">
         <router-link
           :to="{ name: 'home' }"

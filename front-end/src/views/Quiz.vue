@@ -3,13 +3,13 @@
     <b-container>
       <HeaderPage :title="'Quiz nº' + quiz.level + ' - ' + quiz.name" />
       <b-row>
-        <b-col cols="1"></b-col>
-        <b-col cols="10" align="right">{{seconds}}</b-col>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
+        <b-col lg="10" align="right">{{seconds}}</b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
       <b-row>
-        <b-col cols="1"></b-col>
-        <b-col cols="10">
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
+        <b-col lg="10">
           <div>
             <b-card no-body>
               <b-tabs pills card vertical>
@@ -88,7 +88,7 @@
             </b-card>
           </div>
         </b-col>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
     <pre>

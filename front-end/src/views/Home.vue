@@ -1,7 +1,8 @@
 <template>
-  <b-container fluid>
+  <div class="home">
     <!-- Header -->
         <header class="masthead bg-secondary text-white text-center">
+    <b-container>
     <b-row>
       <b-col>
     
@@ -30,51 +31,31 @@
               </b-button>
             </b-col>
           </b-row>
+    </b-container>
         </header>
       
     <!-- Rules section -->
-    <section class="page-section bg-primary" id="rules">
-      <b-container fluid>
-        <h4
-          class="page-section-heading text-center text-uppercase text-secondary mb-5"
-        >
-          REGRAS
-        </h4>
-        <b-row class="mt-5 mb-5">
-          <b-col cols="2"></b-col>
-          <b-col class="text-center">
-            <i class="fas fa-hippo fa-3x" style="color:white"></i>
-            <p>
-              1 - Seleciona <strong>ANIMAIS</strong> e estuda tudo sobre os animais que tens disponíveis!
-            </p>
+    <section class="page-section bg-primary text-white" id="rules">
+      <b-container>
+        <h2 class="page-section-heading text-center text-uppercase text-secondary mb-5">REGRAS</h2>
+        <b-row>
+          <b-col md="6" lg="3" class="text-center mb-4 rule">
+            <i class="fas fa-hippo fa-3x mb-3"></i>
+            <p>1 - Seleciona <strong>ANIMAIS</strong> e estuda tudo sobre os animais que tens disponíveis!</p>
           </b-col>
-          <b-col cols="2"></b-col>
-          <b-col class="text-center">
-            <i class="fas fa-comment fa-3x" style="color:white"></i>
-            <p>2 - Mostra quem são os teus animais preferidos e fala com os teus
-            amigos sobre qualquer animal!
-            </p>
+          <b-col md="6" lg="3" class="text-center mb-4 rule">
+            <i class="fas fa-comment fa-3x mb-3"></i>
+            <p>2 - Mostra quem são os teus animais preferidos e fala com os teus amigos sobre qualquer animal!</p>
           </b-col>
-          <b-col cols="2"></b-col>
+          <b-col md="6" lg="3" class="text-center mb-4 rule">
+            <i class="fas fa-table fa-3x mb-3"></i>
+            <p>3 - Quando te sentires preparado, seleciona <strong>QUIZZES</strong> e começa a jogar!</p>
+          </b-col>
+          <b-col md="6" lg="3" class="text-center mb-4 rule">
+            <i class="fas fa-medal fa-3x mb-3"></i>
+            <p>4 - À medida que fores avançando, ganhas pontos, desbloqueias novos animais e sobes no ranking dos maiores especialistas de animais do planeta!</p>
+          </b-col>
         </b-row>
-        <b-row class="mb-5">
-          <b-col cols="2"></b-col>
-          <b-col class="text-center">
-            <i class="fas fa-table fa-3x" style="color:white"></i>
-            <p>3 - Quando te sentires preparado, seleciona <strong>QUIZZES </strong>e começa a
-            jogar!
-            </p>
-          </b-col>
-          <b-col cols="2"></b-col>
-          <b-col class="text-center">
-            <i class="fas fa-medal fa-3x" style="color:white"></i>
-            <p>4 - À medida que fores avançando, ganhas pontos, desbloqueias
-            novos animais e sobes no ranking dos maiores especialistas de animais
-            do planeta!</p>
-          </b-col>
-          <b-col cols="2"></b-col>
-        </b-row>
-
       </b-container>
     </section>
     <SponsorsSection />
@@ -91,8 +72,8 @@
         <!--FORM-->
         <form @submit.prevent="send">
           <b-row>
-            <b-col cols="2"></b-col>
-            <b-col cols="8">
+            <b-col lg="2" class="d-none d-lg-block"></b-col>
+            <b-col lg="8">
               <div class="form-group">
                 <input
                   v-model="name"
@@ -134,10 +115,10 @@
                 ></textarea>
               </div>
             </b-col>
-            <b-col cols="2"></b-col>
+            <b-col lg="2" class="d-none d-lg-block"></b-col>
           </b-row>
           <b-row>
-            <b-col cols="2"></b-col>
+            <b-col lg="2" class="d-none d-lg-block"></b-col>
             <b-col>
               <b-button
                 type="submit"
@@ -156,65 +137,9 @@
                 <i class="fas fa-eraser mr-2"></i>LIMPAR
               </b-button>
             </b-col>
-            <b-col cols="2"></b-col>
+            <b-col lg="2" class="d-none d-lg-block"></b-col>
           </b-row>
         </form>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer text-center">
-      <div class="container">
-        <div class="row">
-          <!-- Footer Location -->
-          <div class="col-lg-4 mb-5 mb-lg-0">
-            <h4 class="text-uppercase mb-4">Criadores</h4>
-            <p class="lead mb-0">
-              <a href="mailto:ricardo.queiros@gmail.com" target="_blank"
-                >Ricardo Queirós</a
-              >
-              <br /><a href="mailto:filipeportela@iotech.pt" target="_blank"
-                >Filipe Portela</a
-              >
-            </p>
-          </div>
-
-          <!-- Footer Social Icons -->
-          <div class="col-lg-4 mb-5 mb-lg-0">
-            <h4 class="text-uppercase mb-4">PRESENÇA DIGITAL</h4>
-            <a class="btn btn-outline-light btn-social mx-1" href="#">
-              <i class="fab fa-fw fa-facebook-f"></i>
-            </a>
-            <a class="btn btn-outline-light btn-social mx-1" href="#">
-              <i class="fab fa-fw fa-twitter"></i>
-            </a>
-            <a class="btn btn-outline-light btn-social mx-1" href="#">
-              <i class="fab fa-fw fa-linkedin-in"></i>
-            </a>
-            <a class="btn btn-outline-light btn-social mx-1" href="#">
-              <i class="fab fa-fw fa-dribbble"></i>
-            </a>
-          </div>
-
-          <!-- Footer About Text -->
-          <div class="col-lg-4">
-            <h4 class="text-uppercase mb-4">Sobre o Animalec</h4>
-            <p class="lead mb-0">
-              Animalec usa tema de Bootstrap com licença MIT, gratuito e criado
-              por
-              <a href="http://startbootstrap.com" target="_blank"
-                >StartBootstrap</a
-              >.
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- Copyright Section -->
-    <section class="copyright py-4 text-center text-white">
-      <div class="container">
-        <small>Copyright &copy; ANIMALEC 2020</small>
       </div>
     </section>
 
@@ -227,7 +152,7 @@
         <i class="fa fa-chevron-up"></i>
       </a>
     </div>
-  </b-container>
+  </div>
 </template>
 
 <script>
@@ -243,10 +168,10 @@ export default {
   components: { SponsorsSection },
   data: function() {
     return {
-      name: "ricardo",
-      email: "ricardo.queiros@gmail.com",
-      subject: "teste",
-      message: "isto é um teste!"
+      name: "",
+      email: "",
+      subject: "",
+      message: ""
     };
   },
   computed: {

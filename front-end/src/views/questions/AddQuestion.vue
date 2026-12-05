@@ -5,8 +5,8 @@
 
       <!--FORM-->
       <b-row>
-        <b-col cols="2"></b-col>
-        <b-col cols="8">
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
+        <b-col lg="8">
           <form @submit.prevent="add">
             <div class="form-group">
               <input
@@ -107,7 +107,7 @@
             ><i class="fas fa-window-close"></i> CANCELAR</router-link>
           </form>
         </b-col>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
     <pre>{{$data}}</pre>

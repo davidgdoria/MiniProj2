@@ -40,7 +40,7 @@
                   <b-card-text>
                     <b><i class="fas fa-handshake"></i> Patrocinado por:</b>
                     <b-alert show variant="success" v-for="sponsor in sponsors" :key="sponsor._id" class="mt-2 mb-1">
-                      <b>{{sponsor.name}}</b> <b-badge variant="light">{{sponsor.level}}</b-badge>
+                      <b>{{sponsor.name}}</b> <span :class="'badge badge-level-' + sponsor.level">{{sponsor.level}}</span>
                       <br v-if="sponsor.description" /><i v-if="sponsor.description">“{{sponsor.description}}”</i>
                     </b-alert>
                     <span v-if="!sponsors.length"> ainda sem patrocinador. <a href="/#contacts">Quer patrociná-lo?</a></span>
@@ -201,14 +201,14 @@ export default {
         "-" +
         (today.getMonth() + 1) +
         "-" +
-        today.getDay();
+        today.getDate();
       const time = today.getHours() + ":" + today.getMinutes();
       return `${date} ${time}`;
     },
     setCurrentDateTime(commentDate) {
       const date = new Date(commentDate);
       const formatDate =
-        date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDay();
+        date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate();
       const formatTime = date.getHours() + ":" + date.getMinutes();
       return `${formatDate} ${formatTime}`;
     }

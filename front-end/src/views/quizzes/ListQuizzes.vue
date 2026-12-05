@@ -4,7 +4,7 @@
       <HeaderPage title="Gestão de Quizzes" />
       <!--MENU DE TOPO-->
       <b-row class="mb-4">
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
           <router-link
             :to="{name:'addQuiz'}"
@@ -17,11 +17,11 @@
             <i class="fas fa-bars"></i> MENU PRINCIPAL
           </router-link>
         </b-col>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
       <!--TABLE-->
       <b-row>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
           <table class="table table-striped">
             <thead class="thead-dark">
@@ -68,7 +68,7 @@
             </tbody>
           </table>
         </b-col>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

@@ -4,8 +4,8 @@
       <HeaderPage title="Registo" />
 
       <!--FORM--><b-row>
-        <b-col cols="4"></b-col>
-        <b-col cols="4">
+        <b-col lg="4" class="d-none d-lg-block"></b-col>
+        <b-col md="8" offset-md="2" lg="4" offset-lg="0">
           <form @submit.prevent="register">
             <div class="form-group">
               <input
@@ -92,7 +92,7 @@
             >
           </form>
         </b-col>
-        <b-col cols="4"></b-col>
+        <b-col lg="4" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

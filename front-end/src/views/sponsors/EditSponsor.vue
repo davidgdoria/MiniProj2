@@ -3,11 +3,11 @@
     <b-container>
       <HeaderPage title="Editar Patrocinador" />
       <b-row>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
         <b-col>
           <SponsorForm v-if="sponsor" :sponsor="sponsor" :animals="getAnimals" label="ATUALIZAR" icon="fas fa-edit" @submit="update" />
         </b-col>
-        <b-col cols="2"></b-col>
+        <b-col lg="2" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>

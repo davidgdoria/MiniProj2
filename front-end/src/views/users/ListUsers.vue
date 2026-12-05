@@ -5,7 +5,7 @@
       
       <!--MENU TOPO-->
       <b-row class="mb-4">
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
           <router-link
             :to="{name:'addUser'}"
@@ -18,12 +18,12 @@
             class="btn btn-outline-info mr-2 mt-2"
           ><i class="fas fa-bars"></i> MENU PRINCIPAL</router-link>
         </b-col>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
 
       <!-- TABELA -->
       <b-row>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
         <b-col>
           <table class="table table-striped">
             <thead class="thead-dark">
@@ -64,7 +64,7 @@
             </tbody>
           </table>
         </b-col>
-        <b-col cols="1"></b-col>
+        <b-col lg="1" class="d-none d-lg-block"></b-col>
       </b-row>
     </b-container>
   </section>
