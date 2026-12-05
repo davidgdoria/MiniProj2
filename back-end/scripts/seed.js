@@ -17,18 +17,18 @@ require('../init/db.js')(null, async () => {
 
         const photo = url => [{ types: "photo", url }];
         const a = await Animal.insertMany([
-            { name: "tigre", group: "mamífero", level: 1, description: "O tigre é um mamífero carnívoro da família dos felídeos, que habita o continente asiático.", links: photo("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Walking_tiger_female.jpg/640px-Walking_tiger_female.jpg"), comments: [{ body: "O rei da selva!", user: String(joana._id) }], evaluation: [String(joana._id)] },
-            { name: "leão", group: "mamífero", level: 2, description: "Muito popular, principalmente nos continentes africano e asiático. Denominado o rei da selva.", links: photo("https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Lion_waiting_in_Namibia.jpg/640px-Lion_waiting_in_Namibia.jpg") },
-            { name: "pardal", group: "ave", level: 1, description: "Também conhecido como pássaro, é uma das aves mais comuns no mundo.", links: photo("https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Passer_domesticus_male_%2815%29.jpg/640px-Passer_domesticus_male_%2815%29.jpg") },
-            { name: "cão", group: "mamífero", level: 1, description: "Mamífero carnívoro da família dos canídeos, o mais antigo animal domesticado.", links: photo("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Collage_of_Nine_Dogs.jpg/640px-Collage_of_Nine_Dogs.jpg") },
-            { name: "golfinho", group: "mamífero", level: 3, description: "Mamífero marinho muito inteligente, que vive em grupos.", links: photo("https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Tursiops_truncatus_01.jpg/640px-Tursiops_truncatus_01.jpg") },
-            { name: "lince-ibérico", group: "mamífero", level: 4, description: "Felino endémico da Península Ibérica, um dos mais ameaçados do mundo.", links: photo("https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Iberian_Lynx_%28Lynx_pardinus%29%2C_Almuradiel%2C_Spain_%28cropped%29.jpg/640px-Iberian_Lynx_%28Lynx_pardinus%29%2C_Almuradiel%2C_Spain_%28cropped%29.jpg") }
+            { name: "tigre", group: "mamifero", level: 1, description: "O tigre é um mamífero carnívoro da família dos felídeos, que habita o continente asiático.", links: photo("https://commons.wikimedia.org/wiki/Special:FilePath/Walking_tiger_female.jpg?width=640"), comments: [{ body: "O rei da selva!", user: String(joana._id) }], evaluation: [String(joana._id)] },
+            { name: "leão", group: "mamifero", level: 2, description: "Muito popular, principalmente nos continentes africano e asiático. Denominado o rei da selva.", links: photo("https://commons.wikimedia.org/wiki/Special:FilePath/Lion_waiting_in_Namibia.jpg?width=640") },
+            { name: "pardal", group: "ave", level: 1, description: "Também conhecido como pássaro, é uma das aves mais comuns no mundo.", links: photo("https://commons.wikimedia.org/wiki/Special:FilePath/Passer_domesticus_male_%2815%29.jpg?width=640") },
+            { name: "cão", group: "mamifero", level: 1, description: "Mamífero carnívoro da família dos canídeos, o mais antigo animal domesticado.", links: photo("https://commons.wikimedia.org/wiki/Special:FilePath/Collage_of_Nine_Dogs.jpg?width=640") },
+            { name: "golfinho", group: "mamifero", level: 3, description: "Mamífero marinho muito inteligente, que vive em grupos.", links: photo("https://commons.wikimedia.org/wiki/Special:FilePath/Tursiops_truncatus_01.jpg?width=640") },
+            { name: "lince-ibérico", group: "mamifero", level: 4, description: "Felino endémico da Península Ibérica, um dos mais ameaçados do mundo.", links: photo("https://commons.wikimedia.org/wiki/Special:FilePath/Lince_ib%C3%A9rico_%28Lynx_pardinus%29%2C_Almuradiel%2C_Ciudad_Real%2C_Espa%C3%B1a%2C_2021-12-19%2C_DD_07.jpg?width=640") }
         ]);
         const id = n => String(a.find(x => x.name === n)._id);
 
         const [ana, miguel] = await Expert.insertMany([
-            { name: "Ana Rebelo", title: "Prof. Doutor(a)", institution: "Universidade de Évora", group: "mamífero", specialty: "Felídeos", description: "Investiga a ecologia de grandes felinos há 15 anos.", contacts: { email: "arebelo@exemplo.pt", orcid: "0000-0002-1825-0097" }, animals: [id("tigre"), id("leão"), id("lince-ibérico")], validates_questions: true },
-            { name: "Miguel Sousa", title: "Doutor(a)", institution: "Centro de Ciências do Mar", group: "mamífero", specialty: "Cetáceos", contacts: { email: "msousa@exemplo.pt" }, animals: [id("golfinho")], validates_questions: true },
+            { name: "Ana Rebelo", title: "Prof. Doutor(a)", institution: "Universidade de Évora", group: "mamifero", specialty: "Felídeos", description: "Investiga a ecologia de grandes felinos há 15 anos.", contacts: { email: "arebelo@exemplo.pt", orcid: "0000-0002-1825-0097" }, animals: [id("tigre"), id("leão"), id("lince-ibérico")], validates_questions: true },
+            { name: "Miguel Sousa", title: "Doutor(a)", institution: "Centro de Ciências do Mar", group: "mamifero", specialty: "Cetáceos", contacts: { email: "msousa@exemplo.pt" }, animals: [id("golfinho")], validates_questions: true },
             { name: "Joana Pires", title: "Doutorando(a)", institution: "CIBIO – Universidade do Porto", group: "ave", specialty: "Passeriformes", description: "Monitorização de aves comuns em meio urbano.", contacts: { email: "jpires@exemplo.pt" }, animals: [id("pardal")] }
         ]);
 
@@ -41,10 +41,10 @@ require('../init/db.js')(null, async () => {
 
         const answers = (correct, ...wrong) => [{ title: correct, description: "", correct: true }, ...wrong.map(w => ({ title: w, description: "", correct: false }))];
         const q = await Question.insertMany([
-            { question: "Qual destes animais não é um animal doméstico?", title: "Animais domésticos", description: "Escolhe a opção certa.", type: "Escolha múltipla", group: "mamífero", level: 1, answers: answers("Macaco", "Peixe", "Periquito", "Tartaruga") },
-            { question: "Qual é o animal mais alto?", title: "Tamanhos", description: "", type: "Escolha múltipla", group: "mamífero", level: 1, answers: answers("Girafa", "Elefante", "Canguru"), validated_by: String(miguel._id) },
-            { question: "O que come essencialmente o tigre?", title: "Alimentação", description: "", type: "Escolha múltipla", group: "mamífero", level: 2, answers: answers("Carne", "Fruta", "Insetos"), validated_by: String(ana._id) },
-            { question: "Onde vive o lince-ibérico?", title: "Habitats", description: "", type: "Escolha múltipla", group: "mamífero", level: 2, answers: answers("Península Ibérica", "Savana africana"), validated_by: String(ana._id) }
+            { question: "Qual destes animais não é um animal doméstico?", title: "Animais domésticos", description: "Escolhe a opção certa.", type: "Escolha múltipla", group: "mamifero", level: 1, answers: answers("Macaco", "Peixe", "Periquito", "Tartaruga") },
+            { question: "Qual é o animal mais alto?", title: "Tamanhos", description: "", type: "Escolha múltipla", group: "mamifero", level: 1, answers: answers("Girafa", "Elefante", "Canguru"), validated_by: String(miguel._id) },
+            { question: "O que come essencialmente o tigre?", title: "Alimentação", description: "", type: "Escolha múltipla", group: "mamifero", level: 2, answers: answers("Carne", "Fruta", "Insetos"), validated_by: String(ana._id) },
+            { question: "Onde vive o lince-ibérico?", title: "Habitats", description: "", type: "Escolha múltipla", group: "mamifero", level: 2, answers: answers("Península Ibérica", "Savana africana"), validated_by: String(ana._id) }
         ]);
 
         await Quiz.insertMany([
