@@ -34,8 +34,8 @@
     "express-validator": "^6.2.0",
     "fs": "0.0.1-security",
     "handlebars": "^4.5.3",
-    "jsonwebtoken": "^8.5.1",
-    "mongoose": "^5.7.12",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^5.13.22",
     "nodemailer": "^6.3.1"
   }
 }

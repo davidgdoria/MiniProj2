@@ -59,4 +59,16 @@ userSchema
         callback();
     })
 
+// Never send the password hash or the token signing keys to the client.
+userSchema.set("toJSON", {
+    transform: (doc, ret) => {
+        if (ret.auth) {
+            delete ret.auth.password;
+            delete ret.auth.private_key;
+            delete ret.auth.public_key;
+        }
+        return ret;
+    }
+});
+
 module.exports = global.mongoConnection.model(CONFIG.mongodb.collections.user, userSchema);
