@@ -77,6 +77,7 @@
 
       </b-container>
     </section>
+    <SponsorsSection />
     <!-- Contact Section -->
     <section class="page-section" id="contacts">
       <div class="container">
@@ -235,9 +236,11 @@ import { FETCH_USERS } from "@/store/users/user.constants";
 import { SEND_EMAIL } from "@/store/constants";
 import router from "@/router";
 import { mapGetters } from "vuex";
+import SponsorsSection from "@/components/SponsorsSection.vue";
 
 export default {
   name: "Home",
+  components: { SponsorsSection },
   data: function() {
     return {
       name: "ricardo",

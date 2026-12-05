@@ -41,6 +41,12 @@
                 required
               />
             </div>
+            <div class="form-group">
+              <select v-model="question.validated_by" class="form-control" aria-label="Validada por">
+                <option :value="null">-- VALIDADA POR (ESPECIALISTA) --</option>
+                <option v-for="expert in validators" :key="expert._id" :value="expert._id">{{expert.name}}</option>
+              </select>
+            </div>
             <div v-if="question.answers.length">
               <div class="row">
                 <div class="col-md-7">
@@ -108,6 +114,7 @@
 </template>
 
 <script>
+import expertService from "@/api/expert.service";
 import { EDIT_QUESTION } from "@/store/questions/question.constants";
 import router from "@/router";
 import HeaderPage from "@/components/HeaderPage.vue"
@@ -120,7 +127,8 @@ export default {
   },
   data: () => {
     return {
-      question: {}
+      question: {},
+      validators: []
     };
   },
   computed: {
@@ -154,8 +162,11 @@ export default {
       this.question.answers.splice(index, 1);
     }
   },
-  created() {
-    this.question = this.getQuestionById(this.$route.params.questionId);
+  async created() {
+    const question = this.getQuestionById(this.$route.params.questionId);
+    // The list brings validated_by populated; the form only needs its id.
+    this.question = { ...question, validated_by: question.validated_by ? question.validated_by._id || question.validated_by : null };
+    this.validators = (await expertService.getExperts(this.$store.state.auth.token, "?validates_questions=true")).body;
   }
 };
 </script>

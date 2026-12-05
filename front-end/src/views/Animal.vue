@@ -1,5 +1,5 @@
 <template>
-  <section class="page-section">
+  <section class="page-section" v-if="animal">
     <b-container>
       <HeaderPage :title="animal.name" />
       <b-row>
@@ -7,7 +7,7 @@
           <b-card class="overflow-hidden" style="max-width: 1540px; ">
             <b-row>
               <b-col md="6" align="center">
-                <b-card-img :src="animal.links[0].url" class="rounded-0 mb-2"></b-card-img>
+                <b-card-img v-if="photoUrl" :src="photoUrl" class="rounded-0 mb-2"></b-card-img>
                 <br />
                 <b-button variant="danger" class="mr-2" @click="setComment()">
                   <i class="fas fa-arrow-alt-circle-left"></i>
@@ -35,6 +35,22 @@
                   <b-card-text>
                     <b>Descrição:</b>
                     {{animal.description}}
+                  </b-card-text>
+                  <!-- New in task 3.2: who sponsors the animal and which experts follow it -->
+                  <b-card-text>
+                    <b><i class="fas fa-handshake"></i> Patrocinado por:</b>
+                    <b-alert show variant="success" v-for="sponsor in sponsors" :key="sponsor._id" class="mt-2 mb-1">
+                      <b>{{sponsor.name}}</b> <b-badge variant="light">{{sponsor.level}}</b-badge>
+                      <br v-if="sponsor.description" /><i v-if="sponsor.description">“{{sponsor.description}}”</i>
+                    </b-alert>
+                    <span v-if="!sponsors.length"> ainda sem patrocinador. <a href="/#contacts">Quer patrociná-lo?</a></span>
+                  </b-card-text>
+                  <b-card-text>
+                    <b><i class="fas fa-user-graduate"></i> Especialistas:</b>
+                    <b-alert show variant="info" v-for="expert in experts" :key="expert._id" class="mt-2 mb-1">
+                      <b>{{expert.title}} {{expert.name}}</b><br />{{expert.specialty}} · {{expert.institution}}
+                    </b-alert>
+                    <span v-if="!experts.length"> sem especialistas associados.</span>
                   </b-card-text>
                   <b-card-text>
                     <b>Comentários:</b>
@@ -69,7 +85,8 @@
                       <b-button
                         variant="outline-success"
                         class="mr-2"
-                        @click="showVideo(animal.links[1].url)"
+                        :disabled="!videoUrl"
+                        @click="showVideo(videoUrl)"
                       >
                         <i class="fas fa-video"></i> VER VÍDEO
                       </b-button>
@@ -97,7 +114,9 @@
 
 <script>
 import HeaderPage from "@/components/HeaderPage.vue";
-import { EDIT_ANIMAL } from "@/store/animals/animal.constants";
+import { EDIT_ANIMAL, FETCH_ANIMALS } from "@/store/animals/animal.constants";
+import sponsorService from "@/api/sponsor.service";
+import expertService from "@/api/expert.service";
 import { mapGetters } from "vuex";
 export default {
   name: "Animal",
@@ -107,10 +126,15 @@ export default {
   data: function() {
     return {
       animal: "",
-      comment: ""
+      comment: "",
+      sponsors: [],
+      experts: []
     };
   },
   computed: {
+    // Links are found by type instead of by position, so animals without video or sound still work.
+    photoUrl() { const link = this.animal.links.find(l => l.types === "photo"); return link && link.url; },
+    videoUrl() { const link = this.animal.links.find(l => l.types === "video" && l.url); return link && link.url; },
     ...mapGetters("animal", ["getAnimalsById", "getMessage"]),
     ...mapGetters("auth", ["getProfile"]),
     ...mapGetters("user", ["getUsersById","getNameById"]),
@@ -189,8 +213,17 @@ export default {
       return `${formatDate} ${formatTime}`;
     }
   },
-  created() {
-    this.animal = this.getAnimalsById(this.$route.params.animalId);
+  async created() {
+    const id = this.$route.params.animalId;
+    if (!this.getAnimalsById(id)) await this.$store.dispatch(`animal/${FETCH_ANIMALS}`).catch(() => {});
+    this.animal = this.getAnimalsById(id);
+    const token = this.$store.state.auth.token;
+    const [sponsors, experts] = await Promise.all([
+      sponsorService.getSponsors(token, `?active=true&animal=${id}`),
+      expertService.getExperts(token, `?animal=${id}`)
+    ]);
+    this.sponsors = sponsors.body;
+    this.experts = experts.body;
   }
 };
 </script>

@@ -33,6 +33,7 @@
                   <i class="fas fa-arrow-down" v-else  @click="sort()"></i>                
                   </th>
                 <th scope="col">NÍVEL</th>
+                <th scope="col">VALIDADA POR</th>
                 <th scope="col">AÇÕES</th>
               </tr>
             </thead>
@@ -40,6 +41,7 @@
               <tr v-for="question of questions" :key="question._id">
                 <td  class="pt-4">{{question.question}}</td>
                 <td class="pt-4">{{question.level}}</td>
+                <td class="pt-4">{{question.validated_by ? question.validated_by.name : "—"}}</td>
                 <td>
                   <router-link
                     :to="{name:'editQuestion', params:{questionId: question._id}}"

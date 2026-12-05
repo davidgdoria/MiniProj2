@@ -43,6 +43,12 @@
                 required
               />
             </div>
+            <div class="form-group">
+              <select v-model="validated_by" class="form-control" aria-label="Validada por">
+                <option :value="null">-- VALIDADA POR (ESPECIALISTA) --</option>
+                <option v-for="expert in validators" :key="expert._id" :value="expert._id">{{expert.name}}</option>
+              </select>
+            </div>
             <div v-if="answers.length">
               <div class="row">
                 <div class="col-md-7">
@@ -109,6 +115,7 @@
 </template>
 
 <script>
+import expertService from "@/api/expert.service";
 import { ADD_QUESTION } from "@/store/questions/question.constants";
 import router from "@/router";
 import HeaderPage from "@/components/HeaderPage.vue"
@@ -128,7 +135,9 @@ export default {
       description: "",
       level: "",
       active: true,
-      answers: []
+      answers: [],
+      validated_by: null,
+      validators: []
     };
   },
   computed: {
@@ -136,7 +145,8 @@ export default {
   },
   methods: {
     add() {
-      this.$store.dispatch(`question/${ADD_QUESTION}`, this.$data).then(
+      const { validators, ...question } = this.$data; // eslint-disable-line no-unused-vars
+      this.$store.dispatch(`question/${ADD_QUESTION}`, question).then(
         () => {
           this.$alert(this.getMessage, "Questão adicionada!", "success");
           router.push({name: 'listQuestions'});
@@ -155,6 +165,10 @@ export default {
     removeAnswer(index) {
       this.answers.splice(index, 1);
     },
+  },
+  async created() {
+    // Only experts allowed to validate questions can be chosen.
+    this.validators = (await expertService.getExperts(this.$store.state.auth.token, "?validates_questions=true")).body;
   }
 };
 </script>
