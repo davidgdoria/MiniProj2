@@ -13,8 +13,10 @@ O código original veio da cópia partilhada pelo colega José Ramos Silva ([jos
 | Código original do Animalec | O código do livro, só com as credenciais do `config.js` passadas para variáveis de ambiente |
 | Correções para o Animalec correr localmente | Configuração local, dependências e três erros do livro |
 | Patrocinadores e especialistas na API | Back-end das entidades novas |
+| Fotografias estáveis nos dados de exemplo | Endereços de imagem que continuam a funcionar |
 | Patrocinadores e especialistas no front-end | Vistas, store, serviços e integração no site |
 | README | Este documento |
+| Melhor apresentação das páginas novas | Ajustes visuais nas tabelas, nos cartões e nos níveis |
 
 ## Estrutura
 

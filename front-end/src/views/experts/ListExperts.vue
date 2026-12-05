@@ -3,8 +3,7 @@
     <b-container>
       <HeaderPage title="Gestão de Especialistas" />
       <!--MENU TOPO-->
-      <b-row class="mb-4">
-        <b-col cols="2"></b-col>
+      <b-row class="mb-3">
         <b-col>
           <router-link :to="{name:'addExpert'}" tag="button" class="btn btn-outline-success mr-2 mt-2">
             <i class="fas fa-plus-square"></i> ADICIONAR ESPECIALISTA
@@ -13,14 +12,12 @@
             <i class="fas fa-bars"></i> MENU PRINCIPAL
           </router-link>
         </b-col>
-        <b-col cols="2"></b-col>
       </b-row>
 
       <!--TABLE-->
       <b-row>
-        <b-col cols="1"></b-col>
         <b-col>
-          <table class="table table-striped">
+          <table class="table table-striped admin-table">
             <thead class="thead-dark">
               <tr>
                 <th scope="col">
@@ -37,19 +34,19 @@
             </thead>
             <tbody>
               <tr v-for="expert of experts" :key="expert._id">
-                <td class="pt-4">{{expert.name}}</td>
-                <td class="pt-4">{{expert.institution}}</td>
-                <td class="pt-4">{{expert.specialty}}</td>
-                <td class="pt-4">{{expert.animals.map(a => a.name).join(", ")}}</td>
-                <td class="pt-4">{{expert.validates_questions ? "sim" : "não"}}</td>
-                <td>
-                  <router-link :to="{name:'editExpert', params:{expertId: expert._id}}" tag="button" class="btn btn-outline-success mr-2 mt-2">
+                <td>{{expert.name}}</td>
+                <td>{{expert.institution}}</td>
+                <td>{{expert.specialty}}</td>
+                <td>{{expert.animals.map(a => a.name).join(", ")}}</td>
+                <td>{{expert.validates_questions ? "sim" : "não"}}</td>
+                <td class="actions">
+                  <router-link :to="{name:'editExpert', params:{expertId: expert._id}}" tag="button" class="btn btn-sm btn-outline-success">
                     <i class="fas fa-edit"></i> EDITAR
                   </router-link>
-                  <button @click="viewExpert(expert._id)" type="button" class="btn btn-outline-success mr-2 mt-2">
+                  <button @click="viewExpert(expert._id)" type="button" class="btn btn-sm btn-outline-success">
                     <i class="fas fa-search"></i> VER
                   </button>
-                  <button @click="removeExpert(expert._id)" type="button" class="btn btn-outline-danger mr-2 mt-2">
+                  <button @click="removeExpert(expert._id)" type="button" class="btn btn-sm btn-outline-danger">
                     <i class="fas fa-trash-alt"></i> REMOVER
                   </button>
                 </td>
@@ -57,7 +54,6 @@
             </tbody>
           </table>
         </b-col>
-        <b-col cols="1"></b-col>
       </b-row>
     </b-container>
   </section>

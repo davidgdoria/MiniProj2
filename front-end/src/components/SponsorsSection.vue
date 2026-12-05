@@ -4,8 +4,8 @@
     <b-container>
       <h2 class="page-section-heading text-center text-uppercase text-secondary mb-4">PATROCINADORES</h2>
       <p class="text-center text-muted mb-5">Empresas, instituições e pessoas que se identificam com os nossos animais e nos ajudam a protegê-los.</p>
-      <b-row v-for="row in rows" :key="row.level" class="justify-content-center">
-        <b-col v-for="sponsor in row.sponsors" :key="sponsor._id" :md="row.size" class="mb-4">
+      <b-row class="justify-content-center align-items-stretch">
+        <b-col v-for="sponsor in ordered" :key="sponsor._id" sm="6" :lg="sponsor.level === 'ouro' ? 4 : 3" class="mb-4">
           <b-card class="text-center h-100 sponsor-card" :class="'sponsor-' + sponsor.level">
             <b-img v-if="sponsor.logo" :src="sponsor.logo" rounded="circle" width="90" height="90" class="mb-3" alt="" />
             <div v-else class="sponsor-initials mb-3" aria-hidden="true">{{ initials(sponsor.name) }}</div>
@@ -40,11 +40,10 @@ export default {
     sponsors() {
       return this.getSponsors.filter(sponsor => sponsor.active);
     },
-    // Gold sponsors get the biggest cards, then silver, then bronze.
-    rows() {
-      return [["ouro", 5], ["prata", 4], ["bronze", 3]]
-        .map(([level, size]) => ({ level, size, sponsors: this.sponsors.filter(s => s.level === level) }))
-        .filter(row => row.sponsors.length);
+    // Gold sponsors come first and get wider cards, then silver, then bronze.
+    ordered() {
+      const order = ["ouro", "prata", "bronze"];
+      return this.sponsors.slice().sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
     }
   },
   methods: {

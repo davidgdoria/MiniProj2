@@ -3,8 +3,7 @@
     <b-container>
       <HeaderPage title="Gestão de Patrocinadores" />
       <!--MENU TOPO-->
-      <b-row class="mb-4">
-        <b-col cols="2"></b-col>
+      <b-row class="mb-3">
         <b-col>
           <router-link :to="{name:'addSponsor'}" tag="button" class="btn btn-outline-success mr-2 mt-2">
             <i class="fas fa-plus-square"></i> ADICIONAR PATROCINADOR
@@ -13,14 +12,12 @@
             <i class="fas fa-bars"></i> MENU PRINCIPAL
           </router-link>
         </b-col>
-        <b-col cols="2"></b-col>
       </b-row>
 
       <!--TABLE-->
       <b-row>
-        <b-col cols="1"></b-col>
         <b-col>
-          <table class="table table-striped">
+          <table class="table table-striped admin-table">
             <thead class="thead-dark">
               <tr>
                 <th scope="col">
@@ -37,19 +34,19 @@
             </thead>
             <tbody>
               <tr v-for="sponsor of sponsors" :key="sponsor._id">
-                <td class="pt-4">{{sponsor.name}}</td>
-                <td class="pt-4">{{sponsor.type}}</td>
-                <td class="pt-4"><span :class="'badge badge-level-' + sponsor.level">{{sponsor.level}}</span></td>
-                <td class="pt-4">{{sponsor.animals.map(a => a.name).join(", ")}}</td>
-                <td class="pt-4">{{sponsor.active ? "sim" : "não"}}</td>
-                <td>
-                  <router-link :to="{name:'editSponsor', params:{sponsorId: sponsor._id}}" tag="button" class="btn btn-outline-success mr-2 mt-2">
+                <td>{{sponsor.name}}</td>
+                <td>{{sponsor.type}}</td>
+                <td><span :class="'badge badge-level-' + sponsor.level">{{sponsor.level}}</span></td>
+                <td>{{sponsor.animals.map(a => a.name).join(", ")}}</td>
+                <td>{{sponsor.active ? "sim" : "não"}}</td>
+                <td class="actions">
+                  <router-link :to="{name:'editSponsor', params:{sponsorId: sponsor._id}}" tag="button" class="btn btn-sm btn-outline-success">
                     <i class="fas fa-edit"></i> EDITAR
                   </router-link>
-                  <button @click="viewSponsor(sponsor._id)" type="button" class="btn btn-outline-success mr-2 mt-2">
+                  <button @click="viewSponsor(sponsor._id)" type="button" class="btn btn-sm btn-outline-success">
                     <i class="fas fa-search"></i> VER
                   </button>
-                  <button @click="removeSponsor(sponsor._id)" type="button" class="btn btn-outline-danger mr-2 mt-2">
+                  <button @click="removeSponsor(sponsor._id)" type="button" class="btn btn-sm btn-outline-danger">
                     <i class="fas fa-trash-alt"></i> REMOVER
                   </button>
                 </td>
@@ -57,7 +54,6 @@
             </tbody>
           </table>
         </b-col>
-        <b-col cols="1"></b-col>
       </b-row>
     </b-container>
   </section>

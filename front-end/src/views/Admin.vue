@@ -4,8 +4,8 @@
       <HeaderPage title="Gestão do Animalec"/>
 
       <b-row>
-        <b-col cols="4"></b-col>
-        <b-col cols="4">
+        <b-col lg="3" md="2"></b-col>
+        <b-col lg="6" md="8">
           <b-card-group deck>
             <AdminOptionBox routeName="listUsers" iconName="users" title="Utilizadores"/>
             <AdminOptionBox routeName="listAnimals" iconName="dog"  title="Animais"/>
@@ -19,7 +19,7 @@
             <AdminOptionBox routeName="listExperts" iconName="user-graduate"  title="Especialistas"/>
           </b-card-group>
         </b-col>
-        <b-col cols="4"></b-col>
+        <b-col lg="3" md="2"></b-col>
       </b-row>
     </b-container>
   </section>
