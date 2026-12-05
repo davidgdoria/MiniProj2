@@ -20,6 +20,7 @@ O código original veio da cópia partilhada pelo colega José Ramos Silva ([jos
 | Layout mais coeso em todas as páginas | Layout a toda a largura, barra fixa, rodapé comum, colunas responsivas e datas dos comentários corrigidas |
 | Layout uniforme nas listas, formulários e catálogo | Listas e formulários iguais em todo o back-office, catálogo responsivo e filtro por grupo corrigido |
 | Todas as páginas responsivas | Sem conteúdo fora do ecrã a 375, 768, 1024 e 1280 px. Corrige o adicionar e editar animal e o quiz aberto diretamente |
+| Página de erro 404 no estilo do site | Substitui o texto de exemplo do Vue CLI |
 
 ## Estrutura
 
